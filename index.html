@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09142d">
+<title>A Little Universe ✦</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --night: #09142d;
+  --blue: #172e58;
+  --violet: #685a91;
+  --pink: #d58ca9;
+  --cream: #fff0ed;
+  --muted: #d7c9e8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--night);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 63%, rgba(190,112,157,.38), transparent 38%),
+    radial-gradient(ellipse at 78% 38%, rgba(46,107,160,.32), transparent 42%),
+    linear-gradient(180deg,
+      #071128 0%,
+      #0d2045 30%,
+      #193d68 52%,
+      #66527d 69%,
+      #d18ba5 76%,
+      #273c62 84%,
+      #101c39 100%);
+}
+
+/* Atmospheric glow */
+.sky-glow {
+  position: absolute;
+  width: 120%;
+  height: 30%;
+  left: -10%;
+  top: 55%;
+  background: radial-gradient(ellipse, rgba(255,173,192,.48), transparent 68%);
+  filter: blur(35px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#stars {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 7px 1px rgba(210,230,255,.8);
+  animation: twinkle var(--duration) ease-in-out infinite alternate;
+}
+
+.star.large {
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 12px 3px rgba(211,230,255,.9);
+}
+
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.35); }
+}
+
+/* Shooting stars */
+.shooting-star {
+  position: absolute;
+  width: 150px;
+  height: 2px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #a9dfff 45%, #fff);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 7px #b9e8ff);
+  transform: rotate(-32deg);
+  animation: shooting 1.4s ease-out forwards;
+}
+
+@keyframes shooting {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) rotate(-32deg);
+  }
+  12% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(-380px,230px) rotate(-32deg);
+  }
+}
+
+/* Distant mountain range */
+.mountains {
+  position: absolute;
+  width: 120%;
+  left: -10%;
+  pointer-events: none;
+}
+
+.range-one {
+  height: 29%;
+  bottom: 20%;
+  z-index: 4;
+  background: linear-gradient(180deg,#354b80,#23345e);
+  clip-path: polygon(0 65%, 12% 40%, 23% 58%, 36% 20%,
+    48% 55%, 62% 30%, 75% 55%, 88% 22%, 100% 53%, 100% 100%, 0 100%);
+}
+
+.range-two {
+  height: 23%;
+  bottom: 17%;
+  z-index: 5;
+  background: linear-gradient(180deg,#263a69,#192b50);
+  clip-path: polygon(0 40%, 14% 18%, 29% 48%, 43% 22%,
+    58% 53%, 72% 24%, 86% 48%, 100% 28%, 100% 100%, 0 100%);
+}
+
+.range-three {
+  height: 17%;
+  bottom: 13%;
+  z-index: 6;
+  background: linear-gradient(180deg,#1a2d52,#0c1b37);
+  clip-path: polygon(0 42%, 18% 20%, 34% 53%, 49% 24%,
+    65% 51%, 82% 18%, 100% 44%, 100% 100%, 0 100%);
+}
+
+/* Valley */
+.valley {
+  position: absolute;
+  bottom: 9%;
+  height: 22%;
+  width: 100%;
+  z-index: 5;
+  background: linear-gradient(180deg,#1c3157,#0c1b35);
+  clip-path: polygon(0 10%, 20% 0, 38% 20%, 60% 4%, 80% 16%, 100% 2%, 100% 100%, 0 100%);
+}
+
+/* City lights */
+#city {
+  position: absolute;
+  bottom: 21%;
+  left: 0;
+  width: 100%;
+  height: 13%;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.city-light {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffdba6;
+  box-shadow: 0 0 8px 2px rgba(255,190,117,.75);
+  animation: city-flicker 3s ease-in-out infinite alternate;
+}
+
+@keyframes city-flicker {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+/* Foreground viewpoint */
+.foreground {
+  position: absolute;
+  left: -8%;
+  bottom: -5%;
+  width: 120%;
+  height: 25%;
+  z-index: 9;
+  background: linear-gradient(160deg,#182949 0%,#0a1429 75%);
+  clip-path: polygon(0 0, 12% 13%, 26% 36%, 43% 58%,
+    60% 76%, 78% 64%, 100% 82%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 18px 18%;
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.content.fade-out {
+  opacity: 0;
+  transform: translateY(-15px);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #e9d8ef;
+  margin-bottom: 15px;
+  text-shadow: 0 0 14px rgba(235,195,255,.6);
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(48px, 10vw, 82px);
+  line-height: .95;
+  color: #fff8fb;
+  text-shadow: 0 0 30px rgba(222,189,255,.42);
+}
+
+.subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 4vw, 25px);
+  letter-spacing: 1px;
+  color: #f0d8e9;
+  margin-top: 18px;
+}
+
+/* Countdown cards */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2.4vw, 17px);
+  margin-top: 38px;
+  flex-wrap: wrap;
+}
+
+.time-card {
+  width: clamp(68px, 17vw, 98px);
+  padding: 16px 5px 13px;
+  border-radius: 12px;
+  background: linear-gradient(145deg,
+    rgba(31,48,83,.67),
+    rgba(112,81,126,.26));
+  border: 1px solid rgba(235,214,242,.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 8px 30px rgba(3,9,27,.22),
+    0 0 20px rgba(177,151,220,.09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.time-card span {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(31px, 7vw, 43px);
+  line-height: 1;
+  color: #fff8ff;
+  text-shadow: 0 0 14px rgba(218,200,255,.4);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-card small {
+  display: block;
+  margin-top: 10px;
+  color: #dfd1e9;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.date {
+  color: #e7d9ed;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 24px;
+}
+
+.wait {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  color: #fff0f7;
+  font-size: clamp(23px, 5vw, 31px);
+  margin-top: 32px;
+  text-shadow: 0 0 18px rgba(247,185,222,.7);
+}
+
+/* Birthday reveal */
+.reveal {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 28px;
+  animation: reveal-in 1.5s ease both;
+}
+
+.reveal.show {
+  display: flex;
+}
+
+.reveal-message {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(24px, 5vw, 34px);
+  color: #fff1f8;
+  margin-bottom: 22px;
+  text-shadow: 0 0 20px rgba(255,198,230,.7);
+}
+
+.enter-button {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  padding: 14px 39px;
+  border: 1px solid rgba(255,231,247,.75);
+  border-radius: 40px;
+  background: linear-gradient(120deg,
+    rgba(173,127,173,.65),
+    rgba(75,91,142,.7));
+  box-shadow: 0 0 25px rgba(225,170,220,.32);
+  font-size: 11px;
+  letter-spacing: 4px;
+  transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+  animation: button-glow 2.5s ease-in-out infinite alternate;
+}
+
+.enter-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(237,191,230,.65);
+  background: linear-gradient(120deg, #a77ba9, #526b9d);
+}
+
+@keyframes button-glow {
+  from { box-shadow: 0 0 12px rgba(225,170,220,.2); }
+  to { box-shadow: 0 0 28px rgba(225,170,220,.55); }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bottom-note {
+  position: absolute;
+  z-index: 12;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: rgba(230,220,255,.62);
+  font-size: 9px;
+  letter-spacing: 3px;
+  pointer-events: none;
+}
+
+@media (max-height: 650px) {
+  .content { padding-top: 20px; padding-bottom: 15%; }
+  .countdown { margin-top: 22px; }
+  .wait { margin-top: 18px; }
+  .date { margin-top: 16px; }
+}
+
+@media (max-width: 360px) {
+  .time-card { width: 65px; }
+  .countdown { gap: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+  <div class="sky-glow"></div>
+  <div id="stars"></div>
+
+  <div class="mountains range-one"></div>
+  <div class="mountains range-two"></div>
+  <div class="mountains range-three"></div>
+  <div class="valley"></div>
+  <div id="city"></div>
+  <div class="foreground"></div>
+
+  <main class="content" id="mainContent">
+
+    <p class="eyebrow">A little universe made just for you</p>
+
+    <h1>A Little<br>Universe</h1>
+
+    <p class="subtitle">Made just for you, Inaya ♡</p>
+
+    <div class="countdown" id="countdown">
+      <div class="time-card">
+        <span id="days">000</span>
+        <small>Days</small>
+      </div>
+      <div class="time-card">
+        <span id="hours">00</span>
+        <small>Hours</small>
+      </div>
+      <div class="time-card">
+        <span id="minutes">00</span>
+        <small>Minutes</small>
+      </div>
+      <div class="time-card">
+        <span id="seconds">00</span>
+        <small>Seconds</small>
+      </div>
+    </div>
+
+    <p class="date">FEBRUARY 04, 2027 · 12:00 AM IST</p>
+
+    <p class="wait" id="waitMessage">Wait till 4th, Inaya...</p>
+
+    <div class="reveal" id="reveal">
+      <p class="reveal-message">The stars have been waiting for you. ♡</p>
+      <a class="enter-button" href="home.html">ENTER ✦</a>
+    </div>
+
+  </main>
+
+  <div class="bottom-note">SOMEWHERE UNDER THE SAME SKY ✦</div>
+</div>
+
+<script>
+/* =====================================
+   CHANGE THE BIRTHDAY DATE HERE ONLY
+   Format: YYYY-MM-DDTHH:MM:SS+05:30
+   ===================================== */
+
+const BIRTHDAY_DATE = "2026-02-04T00:00:00+05:30";
+
+/* Stars */
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 170; i++) {
+  const star = document.createElement("div");
+  star.className = "star" + (Math.random() > .9 ? " large" : "");
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 68 + "%";
+  star.style.setProperty("--duration", (1.5 + Math.random() * 4) + "s");
+  star.style.animationDelay = Math.random() * 4 + "s";
+  starsContainer.appendChild(star);
+}
+
+/* City lights */
+const city = document.getElementById("city");
+
+for (let i = 0; i < 85; i++) {
+  const light = document.createElement("div");
+  light.className = "city-light";
+  light.style.left = Math.random() * 100 + "%";
+  light.style.top = Math.random() * 100 + "%";
+  light.style.animationDelay = Math.random() * 4 + "s";
+  city.appendChild(light);
+}
+
+/* Shooting stars */
+const scene = document.querySelector(".scene");
+
+function createShootingStar() {
+  const shooting = document.createElement("div");
+  shooting.className = "shooting-star";
+  shooting.style.left = (40 + Math.random() * 65) + "%";
+  shooting.style.top = (5 + Math.random() * 34) + "%";
+  scene.appendChild(shooting);
+
+  setTimeout(() => shooting.remove(), 1500);
+}
+
+function scheduleShootingStar() {
+  createShootingStar();
+  setTimeout(scheduleShootingStar, 3000 + Math.random() * 5000);
+}
+
+setTimeout(scheduleShootingStar, 1800);
+
+/* Countdown */
+const birthday = new Date(BIRTHDAY_DATE).getTime();
+
+const countdown = document.getElementById("countdown");
+const waitMessage = document.getElementById("waitMessage");
+const reveal = document.getElementById("reveal");
+
+let hasRevealed = false;
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = birthday - now;
+
+  if (distance <= 0) {
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
+
+    if (!hasRevealed) {
+      hasRevealed = true;
+
+      countdown.style.display = "none";
+      waitMessage.style.display = "none";
+
+      reveal.classList.add("show");
+    }
+
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor((distance % 86400000) / 3600000);
+  const minutes = Math.floor((distance % 3600000) / 60000);
+  const seconds = Math.floor((distance % 60000) / 1000);
+
+  document.getElementById("days").textContent =
+    String(days).padStart(3, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>

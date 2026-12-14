@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Inaya ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f8f1eb;
+  --paper: #fffaf5;
+  --rose: #d9aeb0;
+  --pink: #efd9d6;
+  --lavender: #ddd5e5;
+  --sage: #dce3d5;
+  --yellow: #f2e4bd;
+  --ink: #55464a;
+  --muted: #927d7e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 10%, #f0dcd8 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 85%, #e5ddec 0%, transparent 35%),
+    var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Paper-like texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .20;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+}
+
+.decor {
+  position: fixed;
+  pointer-events: none;
+  color: #c49b9d;
+  opacity: .65;
+  z-index: 0;
+}
+
+.decor.one {
+  top: 9%;
+  left: 5%;
+  font-size: 28px;
+  transform: rotate(-18deg);
+}
+
+.decor.two {
+  top: 22%;
+  right: 6%;
+  font-size: 24px;
+  transform: rotate(15deg);
+}
+
+.decor.three {
+  bottom: 10%;
+  left: 7%;
+  font-size: 25px;
+}
+
+.decor.four {
+  bottom: 15%;
+  right: 8%;
+  font-size: 30px;
+  transform: rotate(15deg);
+}
+
+main {
+  width: min(1050px, 92%);
+  margin: auto;
+  padding: 52px 0 35px;
+  position: relative;
+  z-index: 1;
+}
+
+.top-note {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.heading {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(39px, 7vw, 70px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #76565c;
+}
+
+.heading span {
+  color: #c18e98;
+  font-style: italic;
+}
+
+.subtitle {
+  text-align: center;
+  margin-top: 12px;
+  font-family: 'Sacramento', cursive;
+  font-size: 29px;
+  color: #b1848a;
+}
+
+.heading-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px auto 38px;
+  color: #bb9297;
+  font-size: 15px;
+}
+
+.heading-decoration::before,
+.heading-decoration::after {
+  content: "";
+  width: 65px;
+  height: 1px;
+  background: #d8b9b6;
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.card {
+  text-decoration: none;
+  color: inherit;
+  min-height: 220px;
+  border-radius: 22px;
+  padding: 22px 24px 20px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 9px 28px rgba(112, 81, 82, .09);
+  transition: transform .35s ease, box-shadow .35s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  right: -65px;
+  top: -75px;
+  z-index: -1;
+}
+
+.card:hover {
+  transform: translateY(-8px) rotate(-.5deg);
+  box-shadow: 0 18px 35px rgba(112, 81, 82, .15);
+}
+
+.card:active {
+  transform: scale(.98);
+}
+
+.cake-card { background: #f0dcd8; }
+.music-card { background: #e5ddec; }
+.scratch-card { background: #f0e5c9; }
+.nostalgia-card { background: #dfe6d9; }
+.letter-card {
+  background: #ead9d8;
+  grid-column: 1 / -1;
+  min-height: 190px;
+}
+
+/* Floating illustrations */
+.illustration {
+  height: 112px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.illustration svg {
+  width: 112px;
+  height: 112px;
+  overflow: visible;
+  filter: drop-shadow(0 8px 6px rgba(90,60,60,.12));
+  animation: float 4s ease-in-out infinite;
+}
+
+.music-card .illustration svg { animation-delay: -.8s; }
+.scratch-card .illustration svg { animation-delay: -1.5s; }
+.nostalgia-card .illustration svg { animation-delay: -.4s; }
+.letter-card .illustration svg { animation-delay: -1.2s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.sparkle {
+  position: absolute;
+  color: #fffaf0;
+  font-size: 17px;
+  animation: twinkle 2.5s ease-in-out infinite;
+}
+
+.sparkle.a { top: 12px; left: 25%; }
+.sparkle.b { top: 30px; right: 25%; animation-delay: .8s; }
+
+@keyframes twinkle {
+  0%,100% { opacity: .35; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.card-info {
+  position: relative;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.card-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(83,65,67,.65);
+  margin-bottom: 5px;
+}
+
+.card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  font-weight: 600;
+  color: #70545a;
+}
+
+.card p {
+  font-family: 'Sacramento', cursive;
+  font-size: 24px;
+  color: #8d6c70;
+  margin-top: 1px;
+}
+
+.card-arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  font-size: 18px;
+  color: rgba(104,76,79,.6);
+  transition: transform .3s;
+}
+
+.card:hover .card-arrow {
+  transform: translate(4px, -3px);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 38px;
+  color: #a78d8e;
+  font-family: 'Sacramento', cursive;
+  font-size: 25px;
+}
+
+.footer small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+  text-transform: uppercase;
+  opacity: .75;
+}
+
+@media (max-width: 600px) {
+  main {
+    width: 90%;
+    padding-top: 38px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+
+  .card {
+    min-height: 190px;
+    padding: 14px 10px;
+    border-radius: 18px;
+  }
+
+  .illustration {
+    height: 95px;
+  }
+
+  .illustration svg {
+    width: 95px;
+    height: 95px;
+  }
+
+  .card h2 {
+    font-size: 24px;
+  }
+
+  .card p {
+    font-size: 20px;
+  }
+
+  .card-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .letter-card {
+    grid-column: 1 / -1;
+    min-height: 165px;
+  }
+
+  .decor.one { left: 2%; }
+  .decor.two { right: 2%; }
+}
+
+@media (max-width: 360px) {
+  .grid { grid-template-columns: 1fr; }
+  .letter-card { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decor one">✿</div>
+<div class="decor two">♡</div>
+<div class="decor three">✧</div>
+<div class="decor four">୨୧</div>
+
+<main>
+
+  <div class="top-note">A LITTLE BIRTHDAY UNIVERSE · EST. 04.02.27</div>
+
+  <h1 class="heading">
+    Aaj bauni ka<br>
+    <span>bday haiiiiii</span> 🦸💞💞💞
+  </h1>
+
+  <p class="subtitle">A tiny world made just for you, Inaya ♡</p>
+
+  <div class="heading-decoration">✧ &nbsp; ୨୧ &nbsp; ✧</div>
+
+  <section class="grid">
+
+    <!-- CAKE -->
+    <a class="card cake-card" href="cake.html">
+      <div class="illustration">
+        <span class="sparkle a">✦</span>
+        <span class="sparkle b">✧</span>
+        <svg viewBox="0 0 120 120" fill="none">
+          <ellipse cx="60" cy="99" rx="42" ry="8" fill="#B9878A" opacity=".3"/>
+          <rect x="25" y="69" width="70" height="27" rx="8" fill="#D99C9D"/>
+          <path d="M25 75 Q34 68 43 75 T61 75 T79 75 T95 75" fill="#FFF1E8"/>
+          <rect x="33" y="48" width="54" height="24" rx="7" fill="#F5C9C3"/>
+          <path d="M33 55 Q41 48 49 55 T65 55 T81 55 T87 55" fill="#FFF7E9"/>
+          <path d="M48 48 V32" stroke="#9C7775" stroke-width="4" stroke-linecap="round"/>
+          <path d="M72 48 V32" stroke="#9C7775" stroke-width="4" stroke-linecap="round"/>
+          <path d="M48 30 C40 22 51 17 48 10 C60 20 56 25 48 30Z" fill="#F4B85F"/>
+          <path d="M72 30 C64 22 75 17 72 10 C84 20 80 25 72 30Z" fill="#F4B85F"/>
+          <circle cx="43" cy="84" r="2" fill="#FFF2D9"/>
+          <circle cx="60" cy="84" r="2" fill="#FFF2D9"/>
+          <circle cx="77" cy="84" r="2" fill="#FFF2D9"/>
+          <path d="M15 45 L18 39 L21 45 L27 48 L21 51 L18 57 L15 51 L9 48Z" fill="#FFF8E9"/>
+          <path d="M99 39 L101 35 L103 39 L107 41 L103 43 L101 47 L99 43 L95 41Z" fill="#FFF8E9"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-label">01 · Make a wish</div>
+        <h2>Cake</h2>
+        <p>Chall bauni idhar click kar 🥳</p>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <!-- MUSIC -->
+    <a class="card music-card" href="music.html">
+      <div class="illustration">
+        <span class="sparkle a">♪</span>
+        <span class="sparkle b">✧</span>
+        <svg viewBox="0 0 120 120" fill="none">
+          <path d="M25 65 V54 C25 28 42 13 60 13 C78 13 95 28 95 54 V65" stroke="#8C6D91" stroke-width="9" stroke-linecap="round"/>
+          <rect x="19" y="57" width="20" height="35" rx="9" fill="#B69BBE"/>
+          <rect x="81" y="57" width="20" height="35" rx="9" fill="#B69BBE"/>
+          <rect x="24" y="63" width="10" height="22" rx="5" fill="#EDE2F0"/>
+          <rect x="86" y="63" width="10" height="22" rx="5" fill="#EDE2F0"/>
+          <path d="M49 44 L49 24 L68 20 L68 40" stroke="#9B7AA1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="44" cy="47" rx="6" ry="4" fill="#9B7AA1"/>
+          <ellipse cx="63" cy="43" rx="6" ry="4" fill="#9B7AA1"/>
+          <path d="M103 23 Q111 16 106 9" stroke="#A98BAF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 25 Q7 18 13 11" stroke="#A98BAF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M60 97 C49 88 36 102 60 115 C84 102 71 88 60 97Z" fill="#D9AEB0"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-label">02 · Press play</div>
+        <h2>Music</h2>
+        <p>Gaana sunegi ??? 🤓</p>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <!-- SCRATCH CARD -->
+    <a class="card scratch-card" href="wishes.html">
+      <div class="illustration">
+        <span class="sparkle a">✦</span>
+        <span class="sparkle b">♡</span>
+        <svg viewBox="0 0 120 120" fill="none">
+          <g transform="rotate(-8 60 60)">
+            <rect x="26" y="17" width="68" height="87" rx="9" fill="#FFF9EC" stroke="#C8A879" stroke-width="2"/>
+            <rect x="32" y="24" width="56" height="72" rx="5" fill="#E8D5B8"/>
+            <path d="M41 42 H79 M41 50 H79" stroke="#B89B78" stroke-width="2" stroke-linecap="round"/>
+            <text x="60" y="67" text-anchor="middle" fill="#8B7160" font-size="10" font-family="serif">SCRATCH</text>
+            <text x="60" y="79" text-anchor="middle" fill="#8B7160" font-size="10" font-family="serif">ME ♡</text>
+            <path d="M44 32 L77 32" stroke="#C8A879" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <path d="M85 19 L101 5 L105 9 L91 25Z" fill="#D6A0A0"/>
+          <path d="M85 19 L80 30 L91 25Z" fill="#F3D9C9"/>
+          <path d="M101 5 L105 9" stroke="#8E6D70" stroke-width="2"/>
+          <path d="M18 82 L21 76 L24 82 L30 85 L24 88 L21 94 L18 88 L12 85Z" fill="#FFF7E5"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-label">03 · A little surprise</div>
+        <h2>Scratch Card</h2>
+        <p>Scratch it bbg 💗</p>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <!-- NOSTALGIA -->
+    <a class="card nostalgia-card" href="nostalgia.html">
+      <div class="illustration">
+        <span class="sparkle a">✧</span>
+        <span class="sparkle b">✦</span>
+        <svg viewBox="0 0 120 120" fill="none">
+          <path d="M60 14 V25 M60 95 V106 M14 60 H25 M95 60 H106" stroke="#84927A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="40" fill="#F6F0D9" stroke="#91A084" stroke-width="4"/>
+          <circle cx="60" cy="60" r="32" stroke="#C4B995" stroke-width="2" stroke-dasharray="3 4"/>
+          <path d="M60 38 V61 L76 72" stroke="#829078" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="60" r="4" fill="#829078"/>
+          <path d="M44 22 L48 14 L52 22" stroke="#A5AD8E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M75 97 L80 105 L85 97" stroke="#A5AD8E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M87 31 Q97 20 105 30 Q96 39 87 31Z" fill="#D4B5A7"/>
+          <path d="M16 89 Q25 78 33 89 Q24 98 16 89Z" fill="#D4B5A7"/>
+          <circle cx="60" cy="60" r="48" stroke="#A6B093" stroke-width="1" opacity=".4"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-label">04 · Once upon a time</div>
+        <h2>Nostalgia</h2>
+        <p>Chalo time travel karte hai</p>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <!-- LETTER -->
+    <a class="card letter-card" href="letter.html">
+      <div class="illustration">
+        <span class="sparkle a">♡</span>
+        <span class="sparkle b">✧</span>
+        <svg viewBox="0 0 120 120" fill="none">
+          <path d="M19 39 Q19 33 26 33 H94 Q101 33 101 39 V88 Q101 94 94 94 H26 Q19 94 19 88Z" fill="#FFF5EC" stroke="#C89FA0" stroke-width="2"/>
+          <path d="M20 40 L60 70 L100 40" fill="#F0D7D1" stroke="#C89FA0" stroke-width="2"/>
+          <path d="M20 89 L49 64 M100 89 L71 64" stroke="#C89FA0" stroke-width="2"/>
+          <path d="M60 58 C42 43 40 65 60 77 C80 65 78 43 60 58Z" fill="#D89EA4"/>
+          <path d="M47 21 Q60 9 73 21" stroke="#B68D8F" stroke-width="2" stroke-linecap="round"/>
+          <path d="M60 12 V5 M42 18 L37 12 M78 18 L83 12" stroke="#B68D8F" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="25" cy="22" r="3" fill="#D7B7AA"/>
+          <circle cx="96" cy="22" r="3" fill="#D7B7AA"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-label">05 · From the heart</div>
+        <h2>Letter</h2>
+        <p>senti mat ho jaiyo padhke 😍😍 (kyunki mai hogya tha likhte waqt 🫠🫠)</p>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+
+  </section>
+
+  <footer class="footer">
+    made with a little too much love ♡
+    <small>for inaya · february 4, 2027</small>
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oye, Tujhe Yaad Hai?</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 20%, #e6def4, transparent 42%),
+    radial-gradient(ellipse at 85% 80%, #f4dce5, transparent 42%),
+    #faf5ef;
+  font-family: 'DM Sans', sans-serif;
+  color: #665665;
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 12px;
+}
+
+.top-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #a18a9d;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.book {
+  width: min(760px, 94vw);
+  height: min(570px, 72vh);
+  min-height: 450px;
+  perspective: 1800px;
+  position: relative;
+}
+
+.book-shadow {
+  position: absolute;
+  width: 90%;
+  height: 25px;
+  left: 5%;
+  bottom: -18px;
+  background: #806b80;
+  filter: blur(24px);
+  opacity: .22;
+  border-radius: 50%;
+}
+
+.book-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 25px 65px #6b536022;
+  background: #fff9ef;
+}
+
+/* Left side of the open scrapbook */
+
+.left-side {
+  background: linear-gradient(145deg, #eee7f4, #f8e9e9);
+  border-right: 2px solid #e3d5dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  position: relative;
+}
+
+.left-side::before {
+  content: "✿";
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  font-size: 30px;
+  color: #c49bb3;
+  transform: rotate(-15deg);
+}
+
+.left-side::after {
+  content: "✧";
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+  font-size: 32px;
+  color: #a997bd;
+}
+
+.left-note {
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  color: #8c718d;
+  line-height: 1.5;
+}
+
+/* Right page */
+
+.right-side {
+  position: relative;
+  background: #fff9ee;
+  overflow: visible;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  padding: clamp(25px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: inset 8px 0 15px -15px #766071;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: repeating-linear-gradient(
+    0deg, transparent, transparent 4px, #c6ad9d 5px
+  );
+}
+
+.page-content {
+  position: relative;
+  z-index: 2;
+  animation: appear .45s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page.turning-out {
+  transition: transform .36s ease-in, opacity .36s ease-in;
+  transform: rotateY(-90deg);
+  opacity: 0;
+}
+
+.page.turning-in {
+  transform: rotateY(90deg);
+  opacity: 0;
+}
+
+.page.turning-in.show {
+  transition: transform .36s ease-out, opacity .36s ease-out;
+  transform: rotateY(0deg);
+  opacity: 1;
+}
+
+.pink { background: #fae8eb; }
+.lavender { background: #eee9f7; }
+.sage { background: #e8efe5; }
+.yellow { background: #faf1d9; }
+.cream { background: #fff9ed; }
+
+.tape {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  width: 90px;
+  height: 23px;
+  background: #fff0bbaa;
+  transform: rotate(8deg);
+  z-index: 3;
+}
+
+.sticker {
+  position: absolute;
+  right: 25px;
+  bottom: 27px;
+  font-size: 30px;
+  z-index: 3;
+  opacity: .8;
+}
+
+.tag {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a58b9c;
+  margin-bottom: 20px;
+}
+
+.heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.2;
+  font-weight: 500;
+  color: #715c70;
+  margin-bottom: 22px;
+}
+
+.message {
+  font-size: clamp(13px, 1.7vw, 15px);
+  line-height: 1.95;
+  color: #6d626a;
+}
+
+.hand {
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: #a27d95;
+  margin-top: 23px;
+  transform: rotate(-2deg);
+}
+
+.number {
+  position: absolute;
+  bottom: 18px;
+  right: 25px;
+  font-size: 10px;
+  color: #b4a1a8;
+  z-index: 3;
+}
+
+/* Cover */
+
+.cover {
+  background: linear-gradient(145deg, #f5dce7, #e9e1f5);
+  text-align: center;
+  align-items: center;
+}
+
+.cover .tag {
+  color: #927d91;
+  margin-bottom: 25px;
+}
+
+.cover .heading {
+  font-size: clamp(37px, 5vw, 53px);
+  color: #765e79;
+  margin-bottom: 10px;
+}
+
+.cover .decoration {
+  font-size: 36px;
+  margin: 25px 0;
+  color: #ad8eae;
+}
+
+.cover .hand {
+  font-size: 28px;
+}
+
+.cover .sub {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #967f95;
+  margin-top: 35px;
+}
+
+/* Ending */
+
+.ending {
+  background: linear-gradient(145deg, #f6e4eb, #e9e3f4);
+  text-align: center;
+  align-items: center;
+}
+
+.ending .heading {
+  font-size: 38px;
+}
+
+.ending .message {
+  text-align: center;
+}
+
+.ending .hand {
+  font-size: 25px;
+}
+
+/* Controls */
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 38px;
+}
+
+button {
+  border: 1px solid #e3d4df;
+  background: #fffaf5;
+  color: #806b7d;
+  padding: 12px 23px;
+  border-radius: 30px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:active { transform: scale(.96); }
+
+button:hover:not(:disabled) {
+  background: #eee5f1;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.counter {
+  min-width: 75px;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: #9d8298;
+}
+
+.instruction {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #aa97a4;
+}
+
+@media(max-width:600px) {
+  .app { padding: 20px 10px; }
+
+  .book {
+    width: 96vw;
+    height: 67vh;
+    min-height: 460px;
+  }
+
+  .book-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .left-side { display: none; }
+
+  .page {
+    padding: 30px 25px;
+    transform-origin: left center;
+  }
+
+  .heading { font-size: 32px; }
+  .message { font-size: 14px; line-height: 1.85; }
+
+  .controls {
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  button { padding: 11px 16px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="top-label">A little book of memories · made for Inaya</div>
+
+  <div class="book" id="book">
+    <div class="book-shadow"></div>
+
+    <div class="book-inner">
+
+      <div class="left-side">
+        <div class="left-note">
+          A little corner<br>
+          of our memories...<br><br>
+          ✿ ✧
+        </div>
+      </div>
+
+      <div class="right-side">
+        <div class="page cover" id="page">
+          <div class="tape"></div>
+          <div class="page-content">
+            <div class="tag">A SCRAPBOOK FOR INAYA</div>
+            <div class="heading">Oye, tujhe<br>yaad hai?!</div>
+            <div class="decoration">✿ ✧ ♡</div>
+            <div class="hand">A little trip down memory lane...</div>
+            <div class="sub">TURN THE PAGE →</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="prev" disabled>← Previous</button>
+    <div class="counter" id="counter">Cover</div>
+    <button id="next">Open →</button>
+  </div>
+
+  <div class="instruction" id="instruction">
+    A LITTLE SCRAPBOOK, JUST FOR YOU
+  </div>
+
+</div>
+
+<script>
+const memories = [
+  {
+    tag: "01 · THE BEGINNING",
+    title: "Aur tujhe yaad hai...",
+    text: "Ek random Instagram ID se shuru hui thi ye friendship 😭<br><br>I was just there to find new people and somehow stumbled upon you. Fir rest is history and i want it to be future aswell 🎀, ik beech mein things got a little rough too, but honestly? At the end, I think we were pretty great.",
+    note: "Who knew a random follow would turn into this?",
+    color: "pink",
+    sticker: "✿"
+  },
+  {
+    tag: "02 · THAT PHASE",
+    title: "uss time yaad hai ofc yaad hoga?",
+    text: "Jab humne baat karna band kar diya tha? Tbvh, that was genuinely one of the worst phases for me.<br><br>I just hope ki life mein kabhi dobara aisa phase na aaye.",
+    note: "No repeats of that chapter, please.",
+    color: "lavender",
+    sticker: "☁"
+  },
+  {
+    tag: "03 · YOUR NONSENSE",
+    title: "Ek baat bata...",
+    text: "Tere replies, tere reels, aur tera mujhe har dusre din kisi naye jaanwar ke naam se bulana 😭 LIKE WHY?!<br><br>And bro, WHY DO YOU CALL ME GAY EVERY SINGLE TIME? 😭<br><br>But honestly, you always find a way to make me laugh. bhale hee meri bezzati kar rahi ho toh... anwawys ur great",
+    note: "Please never retire this nonsense.",
+    color: "yellow",
+    sticker: "✧"
+  },
+  {
+    tag: "04 · SOMETHING I ADMIRE",
+    title: "Ek cheez bolun?",
+    text: "I genuinely think you're one of the most considerate people i have met till now and i dont feel i am going to meet anyone like u. Kabhi kabhi it feels like tujhe khud bura lag jaaye toh chalega, but saamne wale ko hurt nahi hona chahiye.<br><br>And I really appreciate that about you. Bas apna bhi thoda khayal rakha kar, okay? 🐥",
+    note: "Your feelings matter too.",
+    color: "sage",
+    sticker: "❀"
+  },
+  {
+    tag: "05 · THE RANDOM BOMBS",
+    title: "AND DAMNNN 😭",
+    text: "Tere random picture bombs and voice notes... I mean, DAMNN.<br><br>You're genuinely so cute and your voice is just 🎧<br><br>Idk how you manage to make even the most random moments so special.",
+    note: "The voice notes deserve a separate appreciation post.",
+    color: "pink",
+    sticker: "♫"
+  }
+];
+
+const ending = {
+  tag: "A LITTLE SOMETHING",
+  title: "Anyway...",
+  text: "Bas itna hi kehna tha.<br><br>I'm genuinely glad that random Instagram follow happened. Things weren't always perfect, but I'm happy we got to have all these moments.<br><br>Here's to more random conversations, reels, nonsense and memories.",
+  note: "Don't become less annoying. Ever."
+};
+
+let current = -1;
+let busy = false;
+
+const page = document.getElementById("page");
+const nextBtn = document.getElementById("next");
+const prevBtn = document.getElementById("prev");
+const counter = document.getElementById("counter");
+const instruction = document.getElementById("instruction");
+
+function getPageHTML(index) {
+  if (index === -1) {
+    return `
+      <div class="tape"></div>
+      <div class="page-content">
+        <div class="tag">A SCRAPBOOK FOR INAYA</div>
+        <div class="heading">Oye, tujhe<br>yaad hai?!</div>
+        <div class="decoration">✿ ✧ ♡</div>
+        <div class="hand">A little trip down memory lane...</div>
+        <div class="sub">TURN THE PAGE →</div>
+      </div>`;
+  }
+
+  if (index === memories.length) {
+    return `
+      <div class="page-content">
+        <div class="tag">${ending.tag}</div>
+        <div class="heading">${ending.title}</div>
+        <div class="message">${ending.text}</div>
+        <div class="hand">${ending.note}</div>
+        <div class="decoration" style="text-align:center;margin-top:30px">✿ ✧ ♡</div>
+      </div>`;
+  }
+
+  const m = memories[index];
+
+  return `
+    <div class="tape"></div>
+    <div class="page-content">
+      <div class="tag">${m.tag}</div>
+      <div class="heading">${m.title}</div>
+      <div class="message">${m.text}</div>
+      <div class="hand">${m.note}</div>
+    </div>
+    <div class="sticker">${m.sticker}</div>
+    <div class="number">${index + 1} / ${memories.length}</div>`;
+}
+
+function updatePageStyle(index) {
+  page.className = "page";
+
+  if (index === -1) {
+    page.classList.add("cover");
+  } else if (index === memories.length) {
+    page.classList.add("ending");
+  } else {
+    page.classList.add(memories[index].color);
+  }
+}
+
+function updateControls() {
+  prevBtn.disabled = current === -1;
+  nextBtn.disabled = current === memories.length;
+
+  nextBtn.textContent =
+    current === -1 ? "Open →" :
+    current === memories.length ? "Finished" : "Next →";
+
+  counter.textContent =
+    current === -1 ? "Cover" :
+    current === memories.length ? "The end" :
+    `${current + 1} / ${memories.length}`;
+
+  instruction.textContent =
+    current === -1 ? "A LITTLE SCRAPBOOK, JUST FOR YOU" :
+    current === memories.length ? "YOU'VE REACHED THE LAST PAGE" :
+    "TURN THE PAGE AND KEEP GOING";
+}
+
+function turnPage(direction) {
+  if (busy) return;
+
+  const target = current + direction;
+
+  if (target < -1 || target > memories.length) return;
+
+  busy = true;
+
+  page.classList.remove("turning-in", "show");
+  page.classList.add("turning-out");
+
+  setTimeout(() => {
+    current = target;
+
+    page.innerHTML = getPageHTML(current);
+    updatePageStyle(current);
+    updateControls();
+
+    page.classList.remove("turning-out");
+    page.classList.add("turning-in");
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        page.classList.add("show");
+      });
+    });
+
+    setTimeout(() => {
+      page.classList.remove("turning-in", "show");
+      busy = false;
+    }, 390);
+
+  }, 370);
+}
+
+nextBtn.addEventListener("click", () => turnPage(1));
+prevBtn.addEventListener("click", () => turnPage(-1));
+
+/* Swipe controls for phones */
+
+let startX = 0;
+let startY = 0;
+
+const book = document.getElementById("book");
+
+book.addEventListener("touchstart", e => {
+  startX = e.changedTouches[0].clientX;
+  startY = e.changedTouches[0].clientY;
+}, { passive: true });
+
+book.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  const dy = e.changedTouches[0].clientY - startY;
+
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+    if (dx < 0) turnPage(1);
+    else turnPage(-1);
+  }
+}, { passive: true });
+
+/* Keyboard controls */
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") turnPage(1);
+  if (e.key === "ArrowLeft") turnPage(-1);
+});
+
+updateControls();
+</script>
+</body>
+</html> 

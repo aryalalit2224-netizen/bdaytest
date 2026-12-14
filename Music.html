@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Playlist ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --cream: #fbf6f0;
+  --paper: #fffdfa;
+  --pink: #e9b9c4;
+  --rose: #b97989;
+  --dark: #493c3d;
+  --muted: #9b8586;
+  --line: #eee1dc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 5%, #f6e3e3 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 90%, #f1e5d9 0%, transparent 38%),
+    var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  padding: 35px 16px 50px;
+}
+
+.container {
+  max-width: 520px;
+  margin: auto;
+}
+
+.top {
+  text-align: center;
+  margin-bottom: 30px;
+  animation: appear 1s ease both;
+}
+
+.eyebrow {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: clamp(36px, 9vw, 48px);
+  margin: 13px 0 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.player {
+  background: rgba(255,253,250,.88);
+  border: 1px solid #f0e3df;
+  border-radius: 25px;
+  padding: 23px;
+  box-shadow: 0 15px 45px rgba(116,76,79,.08);
+  animation: appear .8s ease both;
+}
+
+.artwork {
+  height: 210px;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #f3d8dc, #ead4c9 55%, #f6e9df);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.artwork::before, .artwork::after {
+  content: "✧";
+  position: absolute;
+  color: rgba(255,255,255,.7);
+  font-size: 40px;
+}
+
+.artwork::before { top: 24px; left: 30px; }
+.artwork::after { bottom: 20px; right: 35px; }
+
+.art-inner {
+  text-align: center;
+  z-index: 1;
+}
+
+.art-heart {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 8px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.art-caption {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-style: italic;
+  color: #805e65;
+}
+
+.track-info {
+  text-align: center;
+  margin: 23px 0 15px;
+}
+
+.track-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.artist {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.note {
+  background: #fbf2f0;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  margin: 17px 0 20px;
+  color: #87666c;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.progress-area {
+  margin: 10px 0 15px;
+}
+
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 20px;
+  background: #ead9d7;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--rose);
+  border-radius: 50%;
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 27px;
+  margin: 22px 0 18px;
+}
+
+.control {
+  border: 0;
+  background: transparent;
+  color: var(--rose);
+  font-size: 23px;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.control:active { transform: scale(.88); }
+
+.play {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rose);
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(185,121,137,.25);
+  transition: transform .2s, background .2s;
+}
+
+.play:active { transform: scale(.93); }
+
+.playlist-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 29px 4px 13px;
+}
+
+.playlist-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 21px;
+  margin: 0;
+}
+
+.playlist-heading span {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.song {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: rgba(255,253,250,.7);
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.song:hover {
+  background: white;
+  border-color: var(--line);
+  transform: translateY(-2px);
+}
+
+.song.active {
+  background: #fffafa;
+  border-color: #e7c7cd;
+}
+
+.song-number {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #f5e7e5;
+  display: grid;
+  place-items: center;
+  color: var(--rose);
+  font-size: 12px;
+}
+
+.song-details { flex: 1; min-width: 0; }
+
+.song-name {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.song-artist {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.song-status {
+  color: var(--rose);
+  font-size: 16px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 27px;
+  color: #aa9292;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:380px) {
+  .player { padding: 16px; }
+  .artwork { height: 180px; }
+  .controls { gap: 21px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <header class="top">
+    <div class="eyebrow">A little something for you</div>
+    <h1>Made of melodies ♡</h1>
+    <div class="subtitle">five songs · five little thoughts</div>
+  </header>
+
+  <main class="player">
+
+    <div class="artwork">
+      <div class="art-inner">
+        <span class="art-heart">♡</span>
+        <div class="art-caption">a playlist for Inaya</div>
+      </div>
+    </div>
+
+    <div class="track-info">
+      <div class="track-title" id="trackTitle">Be Intehaan</div>
+      <div class="artist" id="trackArtist">Atif Aslam</div>
+    </div>
+
+    <div class="note" id="trackNote">
+      Advice for you in the lyrics! 👀💗
+    </div>
+
+    <div class="progress-area">
+      <input type="range" id="progress" min="0" max="100" value="0">
+      <div class="times">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="control" id="previous" aria-label="Previous song">⏮</button>
+      <button class="play" id="play" aria-label="Play">▶</button>
+      <button class="control" id="next" aria-label="Next song">⏭</button>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+  </main>
+
+  <div class="playlist-heading">
+    <h2>The playlist</h2>
+    <span>01 — 05</span>
+  </div>
+
+  <section class="song-list" id="songList"></section>
+
+  <footer class="footer">
+    some songs are just meant to be shared. ♡
+  </footer>
+
+</div>
+
+<script>
+const songs = [
+  {
+    title: "Be Intehaan",
+    artist: "Atif Aslam",
+    file: "./Be Intehaan - Atif Aslam( lyrics video).mp3",
+    note: "Advice for you in the lyrics! 👀💗"
+  },
+  {
+    title: "Deewane",
+    artist: "Navaan Sandhu ft. Bir",
+    file: "./Deewane (Lyrics) - Navaan Sandhu Ft.Bir.mp3",
+    note: "bhai yeh mera fav hai, jaise aap ho ❤️‍🩹 ♡"
+  },
+  {
+    title: "You And Me",
+    artist: "Shubh",
+    file: "./You And Me - Shubh (Lyrics_English Meaning) [T_SupLnhMO4].mp3",
+    note: "You and me ??!! 🤓. 💌"
+  },
+  {
+    title: "High On You",
+    artist: "Jind Universe",
+    file: "./HIGH ON YOU - Jind Universe (OFFICIAL VIDEO).mp3",
+    note: "Aapke liye toh Gulzaar ko hee bulana padega 🥳 . ✨"
+  },
+  {
+    title: "Aarzu",
+    artist: "Khan ft. Asim Azhar",
+    file: "./Aarzu (with Asim Azhar) Official Music Video Asim Azhar, Noor, Khan, Madhurxo.mp3",
+    note: "Yeh wala bohot cool laga mujhe 🐥, bilkul aapki tarah ♡"
+  }
+];
+
+const audio = document.getElementById("audio");
+const playButton = document.getElementById("play");
+const progress = document.getElementById("progress");
+const title = document.getElementById("trackTitle");
+const artist = document.getElementById("trackArtist");
+const note = document.getElementById("trackNote");
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
+const songList = document.getElementById("songList");
+
+let currentSong = 0;
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return mins + ":" + String(secs).padStart(2, "0");
+}
+
+function renderPlaylist() {
+  songList.innerHTML = "";
+
+  songs.forEach((song, index) => {
+    const item = document.createElement("div");
+    item.className = "song" + (index === currentSong ? " active" : "");
+
+    item.innerHTML = `
+      <div class="song-number">${String(index + 1).padStart(2, "0")}</div>
+      <div class="song-details">
+        <div class="song-name"></div>
+        <div class="song-artist"></div>
+      </div>
+      <div class="song-status">${index === currentSong ? "♪" : "♡"}</div>
+    `;
+
+    item.querySelector(".song-name").textContent = song.title;
+    item.querySelector(".song-artist").textContent = song.artist;
+    item.addEventListener("click", () => loadSong(index, true));
+
+    songList.appendChild(item);
+  });
+}
+
+function loadSong(index, autoplay = false) {
+  currentSong = (index + songs.length) % songs.length;
+  const song = songs[currentSong];
+
+  audio.pause();
+  audio.src = song.file;
+  audio.load();
+
+  title.textContent = song.title;
+  artist.textContent = song.artist;
+  note.textContent = song.note;
+
+  progress.value = 0;
+  currentTime.textContent = "0:00";
+  duration.textContent = "0:00";
+  playButton.textContent = "▶";
+
+  renderPlaylist();
+
+  if (autoplay) {
+    audio.play().then(() => {
+      playButton.textContent = "Ⅱ";
+    }).catch(() => {
+      playButton.textContent = "▶";
+      alert("Couldn't play this song. Please check that the MP3 file is in the same folder as Music.html.");
+    });
+  }
+}
+
+playButton.addEventListener("click", () => {
+  if (audio.paused) {
+    if (!audio.src) loadSong(currentSong);
+
+    audio.play().then(() => {
+      playButton.textContent = "Ⅱ";
+    }).catch(() => {
+      playButton.textContent = "▶";
+      alert("Couldn't play the song. Please check that the MP3 files are uploaded with Music.html.");
+    });
+  } else {
+    audio.pause();
+    playButton.textContent = "▶";
+  }
+});
+
+document.getElementById("previous").addEventListener("click", () => {
+  loadSong(currentSong - 1, true);
+});
+
+document.getElementById("next").addEventListener("click", () => {
+  loadSong(currentSong + 1, true);
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (audio.duration) {
+    progress.value = (audio.currentTime / audio.duration) * 100;
+    currentTime.textContent = formatTime(audio.currentTime);
+  }
+});
+
+audio.addEventListener("loadedmetadata", () => {
+  duration.textContent = formatTime(audio.duration);
+});
+
+progress.addEventListener("input", () => {
+  if (audio.duration) {
+    audio.currentTime = (progress.value / 100) * audio.duration;
+  }
+});
+
+audio.addEventListener("ended", () => {
+  loadSong(currentSong + 1, true);
+});
+
+audio.addEventListener("pause", () => {
+  playButton.textContent = "▶";
+});
+
+audio.addEventListener("play", () => {
+  playButton.textContent = "Ⅱ";
+});
+
+loadSong(0);
+</script>
+</body>
+</html>

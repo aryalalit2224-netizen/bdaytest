@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b20">
+<title>For Inaya 🌸</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html,body {
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#070b1b;
+  font-family:Georgia,serif;
+}
+
+/* NIGHT SKY */
+
+#sky {
+  position:fixed;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 65%,#293b64 0%,transparent 48%),
+    linear-gradient(180deg,#050817 0%,#111b39 55%,#293653 100%);
+}
+
+#moon {
+  position:absolute;
+  width:105px;
+  height:105px;
+  border-radius:50%;
+  top:13%;
+  left:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(circle at 35% 35%,#fffbe5,#f5e7c1 55%,#c9b9a0);
+  box-shadow:0 0 25px #fff1c5aa,0 0 90px #b8c9ff55;
+  opacity:.9;
+}
+
+#moon::after {
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:radial-gradient(circle at 70% 30%,#b8a98d33,transparent 35%);
+}
+
+#stars {
+  position:absolute;
+  inset:0;
+}
+
+.star {
+  position:absolute;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#fff9df;
+  box-shadow:0 0 6px #fff;
+  animation:twinkle 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity:.2; transform:scale(.7); }
+  to { opacity:1; transform:scale(1.5); }
+}
+
+/* SHOOTING STARS */
+
+.shooting {
+  position:absolute;
+  width:100px;
+  height:2px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#fff,#fff7d4,transparent);
+  box-shadow:0 0 8px #fff;
+  opacity:0;
+  transform:rotate(-35deg);
+  animation:shoot 7s ease-in infinite;
+}
+
+.shooting:nth-child(1) {
+  top:25%; left:75%; animation-delay:1s;
+}
+.shooting:nth-child(2) {
+  top:40%; left:60%; animation-delay:4s;
+}
+.shooting:nth-child(3) {
+  top:18%; left:35%; animation-delay:7s;
+}
+
+@keyframes shoot {
+  0%,70% { opacity:0; transform:translate(0,0) rotate(-35deg); }
+  75% { opacity:1; }
+  90% { opacity:0; transform:translate(-180px,115px) rotate(-35deg); }
+  100% { opacity:0; }
+}
+
+/* DISTANT CLOUDS */
+
+.cloud {
+  position:absolute;
+  width:260px;
+  height:65px;
+  border-radius:50%;
+  background:#8797bd;
+  filter:blur(27px);
+  opacity:.10;
+  animation:cloudMove 24s linear infinite alternate;
+}
+
+.cloud.one { top:55%; left:-90px; }
+.cloud.two { top:70%; right:-100px; animation-delay:3s; }
+
+@keyframes cloudMove {
+  from { transform:translateX(-20px); }
+  to { transform:translateX(100px); }
+}
+
+/* HORIZON */
+
+.horizon {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:25%;
+  background:linear-gradient(transparent,#10192c);
+}
+
+.hill {
+  position:absolute;
+  bottom:-55px;
+  width:120%;
+  left:-10%;
+  height:140px;
+  border-radius:50% 50% 0 0;
+  background:#111a2c;
+}
+
+.hill.back {
+  bottom:10px;
+  background:#1b2942;
+  height:105px;
+  transform:translateX(12%);
+  opacity:.8;
+}
+
+/* FIREWORKS */
+
+#fireworks {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:3;
+  pointer-events:none;
+}
+
+/* CAKE FOREGROUND */
+
+#cakeScene {
+  position:fixed;
+  inset:0;
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  padding-bottom:max(60px,9vh);
+
+  background:
+    radial-gradient(ellipse at 50% 75%,#60404f 0%,transparent 52%),
+    linear-gradient(180deg,#11152b,#25243c 70%,#3b3041);
+
+  transition:transform 10s cubic-bezier(.45,.05,.3,1);
+}
+
+#cakeScene.reveal {
+  transform:translateY(110%);
+}
+
+.cake-glow {
+  position:absolute;
+  bottom:100px;
+  width:330px;
+  height:220px;
+  background:radial-gradient(ellipse,#f5b9cf55,transparent 70%);
+}
+
+/* CAKE */
+
+.cake-wrap {
+  position:relative;
+  width:260px;
+  height:215px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  filter:drop-shadow(0 15px 22px #0009);
+}
+
+.cake {
+  position:relative;
+  width:220px;
+  height:125px;
+  border-radius:14px 14px 23px 23px;
+  background:linear-gradient(90deg,#ce829e,#f3bfd0 48%,#d58ca8);
+  box-shadow:inset 0 -13px 15px #9f526d66,inset 0 8px 12px #fff5;
+}
+
+.cake-top {
+  position:absolute;
+  top:-19px;
+  left:-6px;
+  width:232px;
+  height:39px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#fff5ed,#f2c7d7);
+  box-shadow:inset 0 -6px 6px #dda4b8;
+  z-index:2;
+}
+
+.drip {
+  position:absolute;
+  top:5px;
+  left:10px;
+  width:14px;
+  height:21px;
+  border-radius:0 0 10px 10px;
+  background:#ffe9e9;
+}
+
+.drip:nth-child(2) { left:48px;height:15px; }
+.drip:nth-child(3) { left:91px;height:24px; }
+.drip:nth-child(4) { left:138px;height:17px; }
+.drip:nth-child(5) { left:184px;height:22px; }
+
+.cake-name {
+  position:absolute;
+  top:44px;
+  width:100%;
+  text-align:center;
+  font-size:28px;
+  font-style:italic;
+  font-weight:bold;
+  color:#fff0c4;
+  text-shadow:0 1px 2px #8e5b35,0 0 10px #ffe8a8;
+  z-index:4;
+}
+
+.pearls {
+  position:absolute;
+  top:20px;
+  width:100%;
+  display:flex;
+  justify-content:space-evenly;
+  z-index:4;
+}
+
+.pearl {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#fff7e8;
+  box-shadow:0 0 5px #fff;
+}
+
+.heart-decoration {
+  position:absolute;
+  top:84px;
+  width:100%;
+  text-align:center;
+  color:#fff0e8;
+  letter-spacing:18px;
+  font-size:15px;
+  z-index:4;
+}
+
+.bottom-icing {
+  position:absolute;
+  bottom:9px;
+  left:7px;
+  right:7px;
+  height:13px;
+  border-top:3px dotted #ffe6e9;
+  border-bottom:3px dotted #ffe6e9;
+  border-radius:50%;
+}
+
+.plate {
+  position:absolute;
+  bottom:-9px;
+  width:270px;
+  height:18px;
+  border-radius:50%;
+  background:linear-gradient(#fff1e8,#bd9cae);
+  box-shadow:0 8px 20px #0008;
+}
+
+/* CANDLES */
+
+.candles {
+  position:absolute;
+  top:-65px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:25px;
+  z-index:5;
+}
+
+.candle {
+  position:relative;
+  width:9px;
+  height:48px;
+  border-radius:4px;
+  background:repeating-linear-gradient(45deg,#fff0d9,#fff0d9 5px,#df9ab2 5px,#df9ab2 10px);
+}
+
+.flame {
+  position:absolute;
+  top:-20px;
+  left:-2px;
+  width:13px;
+  height:19px;
+  border-radius:50%;
+  background:radial-gradient(#fff,#ffd36e 60%,#ff8838);
+  box-shadow:0 0 15px #ffbd63;
+  animation:flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+  to { transform:scale(1.15) rotate(5deg); }
+}
+
+.candle.off .flame {
+  opacity:0;
+  transform:scale(.2);
+  transition:opacity .3s,transform .3s;
+}
+
+/* BUTTON */
+
+#blowBtn {
+  margin-top:48px;
+  padding:14px 30px;
+  border:1px solid #f3d6b2;
+  border-radius:30px;
+  background:linear-gradient(135deg,#f7d4df,#d99ab6);
+  color:#442537;
+  font-family:Georgia,serif;
+  font-size:15px;
+  letter-spacing:1px;
+  box-shadow:0 5px 25px #e6b8c844;
+}
+
+/* ANIME TITLE */
+
+#titleWrap {
+  position:fixed;
+  z-index:6;
+  top:39%;
+  left:0;
+  width:100%;
+  padding:15px;
+  text-align:center;
+  opacity:0;
+  transform:scale(.82) translateY(25px);
+  filter:blur(9px);
+  transition:
+    opacity 2.2s ease,
+    transform 2.2s cubic-bezier(.16,1,.3,1),
+    filter 2.2s ease;
+  pointer-events:none;
+}
+
+#titleWrap.show {
+  opacity:1;
+  transform:scale(1) translateY(0);
+  filter:blur(0);
+}
+
+#titleSmall {
+  display:block;
+  margin-bottom:13px;
+  font-family:Georgia,serif;
+  font-size:10px;
+  letter-spacing:7px;
+  color:#f5d8be;
+  text-shadow:0 0 12px #fff3;
+}
+
+#birthdayText {
+  display:block;
+  font-size:clamp(29px,7.5vw,54px);
+  line-height:1.35;
+  font-weight:bold;
+  font-style:italic;
+
+  background:linear-gradient(
+    110deg,
+    #a87839 0%,
+    #fff4c9 20%,
+    #e9bd6a 42%,
+    #fff8db 60%,
+    #bd8b48 80%,
+    #fff0b8 100%
+  );
+
+  background-size:250% auto;
+  color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+
+  filter:drop-shadow(0 0 15px #f7d88a77);
+  animation:goldShine 4s linear infinite;
+}
+
+@keyframes goldShine {
+  to { background-position:250% center; }
+}
+
+#titleLine {
+  width:0;
+  height:1px;
+  margin:17px auto;
+  background:linear-gradient(90deg,transparent,#ffe7b1,transparent);
+  transition:width 2s ease 1s;
+}
+
+#titleWrap.show #titleLine {
+  width:75%;
+}
+
+#subtitle {
+  display:block;
+  color:#f6d8df;
+  font-size:11px;
+  letter-spacing:5px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:all 2s ease 1s;
+  text-shadow:0 0 15px #f4b8d5;
+}
+
+#titleWrap.show #subtitle {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Soft cinematic vignette */
+
+#vignette {
+  position:fixed;
+  inset:0;
+  z-index:7;
+  pointer-events:none;
+  background:radial-gradient(ellipse,transparent 48%,#02040d88 100%);
+}
+
+/* Audio issue message */
+
+#audioStatus {
+  position:fixed;
+  bottom:10px;
+  left:0;
+  width:100%;
+  z-index:9;
+  text-align:center;
+  color:#ffe6c4;
+  font-size:11px;
+  opacity:0;
+  pointer-events:none;
+}
+
+#audioStatus.show { opacity:1; }
+
+</style>
+</head>
+
+<body>
+
+<!-- SKY -->
+<div id="sky">
+
+  <div id="moon"></div>
+  <div id="stars"></div>
+
+  <div class="shooting"></div>
+  <div class="shooting"></div>
+  <div class="shooting"></div>
+
+  <div class="cloud one"></div>
+  <div class="cloud two"></div>
+
+  <div class="horizon">
+    <div class="hill back"></div>
+    <div class="hill"></div>
+  </div>
+
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<!-- CAKE -->
+<div id="cakeScene">
+
+  <div class="cake-glow"></div>
+
+  <div class="cake-wrap">
+
+    <div class="cake">
+
+      <div class="cake-top">
+        <div class="drip"></div>
+        <div class="drip"></div>
+        <div class="drip"></div>
+        <div class="drip"></div>
+        <div class="drip"></div>
+      </div>
+
+      <div class="pearls">
+        <span class="pearl"></span>
+        <span class="pearl"></span>
+        <span class="pearl"></span>
+        <span class="pearl"></span>
+        <span class="pearl"></span>
+        <span class="pearl"></span>
+        <span class="pearl"></span>
+      </div>
+
+      <div class="cake-name">Inaya</div>
+      <div class="heart-decoration">♡ ♡ ♡</div>
+      <div class="bottom-icing"></div>
+
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+
+    </div>
+
+    <div class="plate"></div>
+
+  </div>
+
+  <button id="blowBtn" onclick="startCelebration()">
+    Blow the Candles ✨
+  </button>
+
+</div>
+
+<!-- DREAMY TITLE -->
+<div id="titleWrap">
+  <span id="titleSmall">A SPECIAL DAY · A SPECIAL SOUL</span>
+  <span id="birthdayText">Happy Birthday<br>Inaya 💞🎀</span>
+  <div id="titleLine"></div>
+  <span id="subtitle">MAY YOUR WORLD ALWAYS GLOW</span>
+</div>
+
+<div id="vignette"></div>
+<div id="audioStatus"></div>
+
+<!-- YOUR EXISTING MP3 -->
+<audio id="music"
+  src="./inaya_cake_celebration_mix.mp3"
+  preload="auto"
+  playsinline>
+</audio>
+
+<script>
+
+/* ================= STARS ================= */
+
+const starContainer = document.getElementById("stars");
+
+for(let i=0;i<55;i++) {
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.animationDelay=Math.random()*3+"s";
+  star.style.animationDuration=(2+Math.random()*2)+"s";
+  starContainer.appendChild(star);
+}
+
+/* ================= AUDIO ================= */
+
+const music=document.getElementById("music");
+const audioStatus=document.getElementById("audioStatus");
+
+music.volume=1;
+
+music.addEventListener("error",()=>{
+  audioStatus.textContent="Music file could not be loaded. Check the MP3 location.";
+  audioStatus.classList.add("show");
+});
+
+/* ================= FIREWORK CANVAS ================= */
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+let W=0,H=0;
+let particles=[];
+let animationRunning=false;
+let celebrationStarted=false;
+let timelineStart=0;
+let lastBurst=0;
+let fireworksActive=false;
+
+const palette=[
+  "#ffe6a1",
+  "#fff6d5",
+  "#f8aeca",
+  "#d8b5ff",
+  "#ffffff",
+  "#ffbb78"
+];
+
+function resizeCanvas() {
+  const dpr=Math.min(window.devicePixelRatio||1,1.25);
+  W=window.innerWidth;
+  H=window.innerHeight;
+  canvas.width=W*dpr;
+  canvas.height=H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+
+/* Direct burst, no rocket travel */
+
+function burst(x,y,power=1) {
+
+  const color=palette[Math.floor(Math.random()*palette.length)];
+  const count=Math.round(36*power);
+
+  // Main burst particles
+  for(let i=0;i<count;i++) {
+    const angle=(Math.PI*2*i)/count;
+    const speed=(1.2+Math.random()*2.5)*power;
+
+    particles.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      life:1,
+      decay:0.012+Math.random()*0.012,
+      size:1+Math.random()*1.5,
+      color
+    });
+  }
+
+  // Smaller inner ring for a fuller cinematic burst
+  if(power>1.1) {
+    for(let i=0;i<18;i++) {
+      const angle=Math.random()*Math.PI*2;
+      const speed=1+Math.random()*1.4;
+
+      particles.push({
+        x,y,
+        vx:Math.cos(angle)*speed,
+        vy:Math.sin(angle)*speed,
+        life:1,
+        decay:0.018,
+        size:1.2,
+        color:"#fff4d4"
+      });
+    }
+  }
+}
+
+/* Animation renderer */
+
+function animateFireworks() {
+
+  if(!animationRunning) return;
+
+  ctx.clearRect(0,0,W,H);
+
+  for(let i=particles.length-1;i>=0;i--) {
+    const p=particles[i];
+
+    p.x+=p.vx;
+    p.y+=p.vy;
+
+    p.vx*=0.984;
+    p.vy*=0.984;
+
+    p.life-=p.decay;
+
+    if(p.life<=0) {
+      particles.splice(i,1);
+      continue;
+    }
+
+    ctx.globalAlpha=p.life;
+    ctx.fillStyle=p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha=1;
+
+  requestAnimationFrame(animateFireworks);
+}
+
+/* ================= TIMELINE ================= */
+
+function finishCelebration() {
+
+  fireworksActive=false;
+
+  setTimeout(()=>{
+    animationRunning=false;
+    particles=[];
+    ctx.clearRect(0,0,W,H);
+  },350);
+
+}
+
+function runTimeline() {
+
+  const elapsed=(Date.now()-timelineStart)/1000;
+
+  /*
+    0-10 seconds:
+    Slow camera reveal.
+  */
+
+  if(elapsed>=0 && elapsed<10) {
+    // Camera transition is controlled by CSS.
+  }
+
+  /*
+    At 10 seconds:
+    Fireworks begin with the sky-shot audio.
+  */
+
+  if(elapsed>=10 && elapsed<24) {
+
+    fireworksActive=true;
+
+    // One burst approximately every 0.9 seconds.
+    // Multiple bursts are distributed across the sky.
+
+    if(Date.now()-lastBurst>=900) {
+
+      lastBurst=Date.now();
+
+      const x=W*(0.12+Math.random()*0.76);
+      const y=H*(0.12+Math.random()*0.47);
+
+      burst(x,y,Math.random()<0.3?1.4:1);
+    }
+  }
+
+  /*
+    At 12 seconds:
+    Dreamy title appears.
+  */
+
+  if(elapsed>=12 && !document.getElementById("titleWrap").classList.contains("show")) {
+    document.getElementById("titleWrap").classList.add("show");
+  }
+
+  /*
+    At 24 seconds:
+    Celebration ends.
+  */
+
+  if(elapsed>=24) {
+    finishCelebration();
+    return;
+  }
+
+  if(celebrationStarted) {
+    setTimeout(runTimeline,50);
+  }
+}
+
+/* ================= START ================= */
+
+function startCelebration() {
+
+  if(celebrationStarted) return;
+
+  celebrationStarted=true;
+
+  document.getElementById("blowBtn").disabled=true;
+
+  /*
+    Start music immediately from the button click.
+    No file picker and no second button.
+  */
+
+  music.currentTime=0;
+
+  const audioPromise=music.play();
+
+  if(audioPromise!==undefined) {
+    audioPromise.catch(error=>{
+      console.log("Music playback issue:",error);
+      audioStatus.textContent="Music could not start. Check the browser's access to the MP3.";
+      audioStatus.classList.add("show");
+    });
+  }
+
+  /*
+    Candle flames extinguish.
+  */
+
+  document.querySelectorAll(".candle").forEach(candle=>{
+    candle.classList.add("off");
+  });
+
+  /*
+    Camera starts its slow 10-second upward reveal.
+  */
+
+  document.getElementById("cakeScene").classList.add("reveal");
+
+  /*
+    Start animation renderer.
+  */
+
+  animationRunning=true;
+  requestAnimationFrame(animateFireworks);
+
+  /*
+    Timeline starts with the audio.
+  */
+
+  timelineStart=Date.now();
+  lastBurst=timelineStart+10000;
+
+  /*
+    Schedule first firework at 10 seconds.
+  */
+
+  setTimeout(()=>{
+    burst(W*0.5,H*0.25,1.5);
+    lastBurst=Date.now();
+  },10000);
+
+  /*
+    Run synced timeline.
+  */
+
+  runTimeline();
+
+  /*
+    Audio ending is also used as a safety stop.
+  */
+
+  music.addEventListener("ended",()=>{
+    finishCelebration();
+  },{once:true});
+
+  // Exact 24-second fallback.
+  setTimeout(()=>{
+    finishCelebration();
+  },24000);
+
+}
+
+</script>
+
+</body>
+</html> 

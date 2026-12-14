@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#382637">
+<title>A Letter for Inaya ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rose: #c98791;
+  --deep-rose: #995d70;
+  --plum: #382637;
+  --lavender: #a99ab9;
+  --paper: #f8edda;
+  --ink: #514039;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100svh;
+  color: #fff4ed;
+  font-family: 'Cormorant Garamond', serif;
+  background:
+    radial-gradient(ellipse at 15% 12%, rgba(214,157,173,.32), transparent 35%),
+    radial-gradient(ellipse at 85% 85%, rgba(160,139,183,.35), transparent 38%),
+    radial-gradient(ellipse at 50% 50%, #62445d 0%, #392a43 52%, #251e32 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+/* Ambient decoration */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: .24;
+}
+
+.glow.one {
+  background: #e6a2ad;
+  top: -90px;
+  left: -80px;
+}
+
+.glow.two {
+  background: #b5a0d3;
+  bottom: -100px;
+  right: -70px;
+}
+
+.sparkle {
+  position: absolute;
+  color: rgba(255,225,209,.55);
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.8); }
+  to { opacity: .9; transform: scale(1.2); }
+}
+
+/* Main screen */
+
+.screen {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+/* Opening envelope */
+
+.envelope-scene {
+  width: min(100%, 440px);
+  text-align: center;
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.intro-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(29px, 6vw, 43px);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: #f8e4dc;
+  text-shadow: 0 3px 20px rgba(255,203,207,.2);
+  margin: 0 0 7px;
+}
+
+.intro-subtitle {
+  font-family: 'Kalam', cursive;
+  color: #e5c5cf;
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+.envelope {
+  position: relative;
+  width: min(78vw, 330px);
+  height: 205px;
+  margin: 0 auto 24px;
+  perspective: 900px;
+  filter: drop-shadow(0 20px 25px rgba(15,8,20,.35));
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #d9a6a7, #a9687b);
+  border-radius: 8px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #e9bdba, #bd7c8b);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 8px;
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #f0ceca, #c98592);
+  clip-path: polygon(0 0, 100% 0, 50% 64%);
+  transform-origin: top center;
+  transition: transform .9s ease;
+  z-index: 4;
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 59%;
+  transform: translate(-50%, -50%);
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff1e8;
+  font-size: 22px;
+  background: radial-gradient(circle at 35% 30%, #d99ba2, #9c596d);
+  border: 2px solid rgba(255,230,219,.65);
+  box-shadow: 0 3px 12px #744653;
+  transition: opacity .3s ease;
+}
+
+.envelope-letter {
+  position: absolute;
+  left: 9%;
+  width: 82%;
+  height: 82%;
+  top: 8%;
+  background: #f8edda;
+  border: 1px solid #d9c5a8;
+  z-index: 2;
+  transition: transform 1s ease, top 1s ease;
+  box-shadow: 0 2px 8px rgba(50,20,30,.15);
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .envelope-seal {
+  opacity: 0;
+}
+
+.envelope.open .envelope-letter {
+  top: -28%;
+  transform: translateY(-18px);
+}
+
+.open-button {
+  border: 1px solid rgba(255,226,218,.6);
+  border-radius: 40px;
+  padding: 12px 27px;
+  background: linear-gradient(135deg, #c98998, #94647f);
+  color: #fff7f1;
+  font-family: 'Kalam', cursive;
+  font-size: 16px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(15,8,20,.22);
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.open-button:active {
+  transform: scale(.96);
+}
+
+/* Letter area */
+
+.letter-view {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.letter-view.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.top-label {
+  color: #f0d8d7;
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0,0,0,.2);
+}
+
+/* The paper */
+
+.book {
+  position: relative;
+  width: min(100%, 700px);
+  height: min(69svh, 720px);
+  min-height: 390px;
+  perspective: 1800px;
+  filter: drop-shadow(0 22px 28px rgba(12,7,18,.4));
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 5px 10px 10px 5px;
+  border: 1px solid rgba(150,105,74,.45);
+  background-color: var(--paper);
+
+  background-image:
+    radial-gradient(ellipse at 12% 16%, rgba(163,116,77,.14), transparent 32%),
+    radial-gradient(ellipse at 88% 78%, rgba(159,111,75,.13), transparent 34%),
+    radial-gradient(ellipse at 48% 50%, rgba(255,255,255,.4), transparent 65%),
+    repeating-linear-gradient(
+      7deg,
+      transparent 0px,
+      rgba(131,92,66,.025) 1px,
+      transparent 3px,
+      transparent 8px
+    ),
+    linear-gradient(105deg, #f1e1c9, #fff5e3 24%, #f6e8d2 78%, #ead6bc);
+
+  box-shadow:
+    inset 0 0 28px rgba(123,79,51,.15),
+    inset 0 0 5px rgba(255,255,255,.8);
+}
+
+/* Paper creases and texture */
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: .7;
+  background:
+    linear-gradient(112deg,
+      transparent 0 37%,
+      rgba(113,77,52,.075) 37.2%,
+      rgba(255,255,255,.2) 37.8%,
+      transparent 39%),
+    linear-gradient(18deg,
+      transparent 0 68%,
+      rgba(113,77,52,.07) 68.3%,
+      rgba(255,255,255,.2) 69%,
+      transparent 70%),
+    linear-gradient(90deg,
+      rgba(112,74,49,.09),
+      transparent 5%,
+      transparent 94%,
+      rgba(112,74,49,.1));
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(164,119,86,.28);
+  border-radius: 3px 7px 7px 3px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.paper-inner {
+  position: absolute;
+  inset: 0;
+  padding: 27px clamp(20px, 5vw, 48px) 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+.paper-heading {
+  flex: 0 0 auto;
+  text-align: center;
+  color: #a87a70;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 3px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(160,112,93,.35);
+  margin-bottom: 15px;
+}
+
+.writing-area {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#letterText {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  color: var(--ink);
+  font-family: 'Kalam', cursive;
+  font-size: clamp(13px, 2.25vw, 16px);
+  line-height: 1.53;
+  font-weight: 400;
+  letter-spacing: .02px;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+.paper-footer {
+  flex: 0 0 auto;
+  text-align: center;
+  color: #b48a80;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 3px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(160,112,93,.3);
+  margin-top: 12px;
+}
+
+/* Page flip layer */
+
+.flip-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  pointer-events: none;
+  border-radius: 5px 10px 10px 5px;
+  overflow: hidden;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 12% 16%, rgba(163,116,77,.14), transparent 32%),
+    radial-gradient(ellipse at 88% 78%, rgba(159,111,75,.13), transparent 34%),
+    linear-gradient(105deg, #f1e1c9, #fff5e3 24%, #f6e8d2 78%, #ead6bc);
+  box-shadow: 8px 0 25px rgba(55,28,33,.25);
+  backface-visibility: hidden;
+}
+
+.flip-layer.backwards {
+  transform-origin: right center;
+}
+
+.flip-front {
+  position: absolute;
+  inset: 0;
+  padding: 27px clamp(20px, 5vw, 48px) 24px;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-front .flip-heading {
+  text-align: center;
+  color: #a87a70;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 3px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(160,112,93,.35);
+  margin-bottom: 15px;
+}
+
+.flip-front .flip-copy {
+  color: var(--ink);
+  font-family: 'Kalam', cursive;
+  font-size: clamp(13px, 2.25vw, 16px);
+  line-height: 1.53;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  height: calc(100% - 76px);
+  overflow: hidden;
+}
+
+.flip-front .flip-footer {
+  text-align: center;
+  color: #b48a80;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 3px;
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  width: 100%;
+}
+
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  background:
+    radial-gradient(ellipse at 12% 16%, rgba(163,116,77,.14), transparent 32%),
+    linear-gradient(105deg, #f1e1c9, #fff5e3 24%, #f6e8d2 78%, #ead6bc);
+  border-left: 1px solid rgba(130,89,62,.22);
+}
+
+.flip-layer.turn-forward {
+  animation: pageForward .85s cubic-bezier(.55,.08,.25,1) forwards;
+}
+
+.flip-layer.turn-backward {
+  animation: pageBackward .85s cubic-bezier(.55,.08,.25,1) forwards;
+}
+
+@keyframes pageForward {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: 8px 0 25px rgba(55,28,33,.25);
+  }
+  45% {
+    box-shadow: 15px 0 35px rgba(55,28,33,.3);
+  }
+  100% {
+    transform: rotateY(-180deg);
+    box-shadow: -5px 0 12px rgba(55,28,33,.05);
+  }
+}
+
+@keyframes pageBackward {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: -8px 0 25px rgba(55,28,33,.25);
+  }
+  45% {
+    box-shadow: -15px 0 35px rgba(55,28,33,.3);
+  }
+  100% {
+    transform: rotateY(180deg);
+    box-shadow: 5px 0 12px rgba(55,28,33,.05);
+  }
+}
+
+/* Controls */
+
+.controls {
+  width: min(100%, 700px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 2px 0;
+}
+
+.nav-button {
+  border: 1px solid rgba(255,225,218,.45);
+  background: linear-gradient(135deg, rgba(195,132,151,.92), rgba(119,81,117,.95));
+  color: #fff7f0;
+  border-radius: 30px;
+  padding: 9px 19px;
+  min-width: 104px;
+  font-family: 'Kalam', cursive;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(15,8,20,.2);
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.nav-button:active {
+  transform: scale(.95);
+}
+
+.nav-button:disabled {
+  opacity: .32;
+  cursor: default;
+}
+
+.page-count {
+  color: #f1d9d9;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+  min-width: 65px;
+  text-align: center;
+}
+
+.bottom-note {
+  color: rgba(255,231,224,.65);
+  font-family: 'Kalam', cursive;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Small screens */
+
+@media (max-width: 480px) {
+  body {
+    padding: 9px;
+  }
+
+  .screen {
+    gap: 9px;
+  }
+
+  .book {
+    height: 68svh;
+    min-height: 350px;
+  }
+
+  .paper-inner {
+    padding: 21px 19px 19px;
+  }
+
+  .paper-heading {
+    font-size: 15px;
+    padding-bottom: 8px;
+    margin-bottom: 11px;
+  }
+
+  #letterText {
+    font-size: 13px;
+    line-height: 1.48;
+  }
+
+  .paper-footer {
+    font-size: 15px;
+    padding-top: 7px;
+    margin-top: 8px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .nav-button {
+    min-width: 92px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .page-count {
+    min-width: 55px;
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 650px) {
+  .book {
+    height: 62svh;
+    min-height: 310px;
+  }
+
+  .paper-inner {
+    padding-top: 16px;
+    padding-bottom: 15px;
+  }
+
+  .paper-heading {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+  }
+
+  .paper-footer {
+    margin-top: 6px;
+    padding-top: 5px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="ambient">
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <span class="sparkle" style="top:12%;left:12%;font-size:19px;">✧</span>
+  <span class="sparkle" style="top:25%;right:13%;font-size:14px;animation-delay:.8s;">✦</span>
+  <span class="sparkle" style="bottom:19%;left:8%;font-size:17px;animation-delay:1.3s;">✧</span>
+  <span class="sparkle" style="bottom:12%;right:11%;font-size:20px;animation-delay:.4s;">✦</span>
+  <span class="sparkle" style="top:53%;right:5%;font-size:12px;animation-delay:1.7s;">✧</span>
+</div>
+
+<main class="screen">
+
+  <section class="envelope-scene" id="envelopeScene">
+    <h1 class="intro-title">A little something for you</h1>
+    <p class="intro-subtitle">A letter, written with a little too much affection ♡</p>
+
+    <div class="envelope" id="envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-letter"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-front"></div>
+      <div class="envelope-seal">♡</div>
+    </div>
+
+    <button class="open-button" id="openButton">Open your letter ✧</button>
+  </section>
+
+  <section class="letter-view" id="letterView">
+    <div class="top-label">A letter for Inaya ♡</div>
+
+    <div class="book" id="book">
+      <div class="paper" id="paper">
+        <div class="paper-inner">
+          <div class="paper-heading">✧ A LITTLE NOTE ✧</div>
+
+          <div class="writing-area">
+            <div id="letterText"></div>
+          </div>
+
+          <div class="paper-footer">♡ ✧ ♡</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="nav-button" id="prevButton" disabled>← Previous</button>
+      <div class="page-count" id="pageCount">1 / 1</div>
+      <button class="nav-button" id="nextButton">Next →</button>
+    </div>
+
+    <div class="bottom-note">turn the pages slowly ♡</div>
+  </section>
+
+</main>
+
+<script>
+/* =====================================================
+   THE LETTER
+   The wording is kept as supplied.
+   All original paragraph breaks are joined into one
+   continuous paragraph, except before the signature.
+===================================================== */
+
+const originalLetter = `Soo..... Yeah today is 4th Feb !! , ur bday and yeah tbh I am writing this on 14 Dec 2026 at 12:23 P.M... Kyunki ik that mujhe baad mai time nahi milega ! 🙂 Mtlb exams wagera honge toh mujhe yeh pehle khatam karna tha 🐥! Taaki baad mei padhai kar saku !! 
+
+
+See honestly bolo toh Yeh maine pura khud nahi banaya, ai se coding kar aayi hai cuz I am not that good with codes wagera, but yeah ideas mere hee the and pura written content maine khud likha hai ! 
+
+Soo. Idk maybe yeh bohot cringe hai 😭 I mean meri song selections and execution but idk, like aisa gift maine pehle bhi kisi diya and she liked it ig 😭! Like already told u abt this if u remember 🫠!! 
+
+And sorrie haan shayad mai tujhe 12:00 a.m. 4th feb pe wish nahi kar paunga yaa phir story nahi laga paunga yaa baad mai bhi story naa lagau cuz it doesnt matter , for me 🙋!! But u do !! Aur woh bhi bohot jyada and idk like for next 2-3 months humari dosti kaisi rahegi shayad jyada acchi ho jaaye yaa phir aisa ho jaaye ki yeh sab bas ek yk bakwaas lage , idk but I dont want it to happen 🤞🏻!! I want ki hum aur close aaye, Bohot close 🤤🤤😋🌝🌝!! Okay sorry 😭!! Matlab close ho yaawrr!! Aap ganda mat socho !! 😭 ! 
+
+And yk what u hold like the most valuable and imp position in my heart and I dont think anyone can reach that point 🎀!! I mean u r Soo cute, considerate , and such a great frnd ! And ofc aap meri bauni toh ho hee! 🫡🫡! U r soo special for me ! 
+
+I still remember that day jab humne confess kara tha that we had or have feelings for eachother 🌝! And yk what , I was acting very non chalant 😭 but andar I was the happiest person, then u told me that u r not looking for any relationships or I would say long distnace one 🙂! And tbh I was also little hesistant kyunki mera pheli baar tha yaar aur I was really not in 😭😭 ( biggest fumble of THE universe ig 😭) but phir after that things got awkward and yeah I liked it 🙂 ! I mean I liked that way u were trying so hard to not make me uncomfortable etc 😣! And mai pagal tha jo baar baar ragebait kar rha tha 😑!; sorrie 😭!! Phir I still remember that maine tere pe prank kara tha that I have another female friend and uske around tujhe ragebait kar rha tha and u said that u cried 😔😔!! Sorry yaar mai toh mazak kar rha tha but I liked ur jealous side 😍😍!! I mean itna jealous kon hota hai but its okay till the time its for me 🌙🤤!! And yeah I mean u r a great bestieeee, a great human being and great gf 🎀🤔🤔?!!! Idk I guess uske liye apko banna padega gf 🌝 ! Ab woh aapke haath mai hai ki kiski banna hai yk 😋! And haan ur photos, ik yeh mai pehle bhi bol chuka hunn (bohot baar 😭😭) but yaar aap ho itne awesome 💞! Aur haan pusan ki mkc 🥱(iykyk 🤓). I hate him frrrr 🤮!! 
+
+and u know what ? Jab Hum shuru mai baat karte THE tab mujhe lagta tha tu koi 5-6 class ki bacchi ho 😭😭 like itni choti, upar se baby face 🥺, aur woh badi badi aakhein and awaaz bhi bacchon jaisi mujhe mere pe shaq hota tha ki kahi mai pedo toh nahi 😭😭 phir baad mai maine aapki maturity, understanding dekhi and phir mujhe relief mila 😺!  But yaar i still crave FOR those days like agar mai time travel kar pau naa toh mai phele toh tujhe daantunga 🫠🫠 I mean block kon karta hai beee 😭??? Aur phir khud ko marta 🙂 I mean fumble kon karta hai aap jaisi diva ko 🫵🏻🤧!! 
+
+
+Bhai mai yeh sab likha rha hunn but ik abhi mujhe phir se non chalant act krna hai !  and after u read this idk how I am gonna act 😭😭, pta chala tera bf yaa koi hb ban gya 🤯, yaa kya pta abhi bhi ho 🥲🤨??! Okay js joking 😛!! 
+
+Many happy returns of the day 💐💐 aapka yeh saal bohot exciting ho and mere jaisa apko koi aur na mile 🎅 !! And yeah love uuuuuuuuuu 💞💞💗💗💋💋💋!! Bohot jyada !!! 
+
+
+-Simply insaan (Inaya [ bauni ] ka hb ) 
+Signing offffff .
+💞🎀🧿🧿🧿💋💋💗`;
+
+/* =====================================================
+   TEXT PREPARATION
+===================================================== */
+
+function prepareLetter(text) {
+  let clean = text.replace(/\s+/g, " ").trim();
+
+  const signature = "-Simply insaan (Inaya [ bauni ] ka hb )";
+
+  clean = clean.replace(
+    signature,
+    "\n\n" + signature
+  );
+
+  return clean;
+}
+
+const letter = prepareLetter(originalLetter);
+
+/* =====================================================
+   PAGE PAGINATION
+   Uses the actual visible letter text element to measure.
+   No separate hidden measurement box is used.
+===================================================== */
+
+const letterText = document.getElementById("letterText");
+const pageCount = document.getElementById("pageCount");
+const prevButton = document.getElementById("prevButton");
+const nextButton = document.getElementById("nextButton");
+const book = document.getElementById("book");
+
+let pages = [];
+let currentPage = 0;
+let isTurning = false;
+
+function paginateLetter() {
+  pages = [];
+
+  const tokens = letter.match(/\n\n|[^\s]+[ \t]*/g) || [];
+  let current = "";
+
+  letterText.style.visibility = "hidden";
+  letterText.textContent = "";
+
+  for (const token of tokens) {
+    const candidate = current + token;
+
+    letterText.textContent = candidate;
+
+    if (
+      letterText.scrollHeight > letterText.clientHeight + 1 &&
+      current.length > 0
+    ) {
+      pages.push(current);
+      current = token;
+
+      letterText.textContent = current;
+    } else {
+      current = candidate;
+    }
+  }
+
+  if (current.length > 0) {
+    pages.push(current);
+  }
+
+  letterText.textContent = pages[0] || "";
+  letterText.style.visibility = "visible";
+
+  currentPage = 0;
+  updateControls();
+}
+
+function updateControls() {
+  pageCount.textContent =
+    `${currentPage + 1} / ${pages.length}`;
+
+  prevButton.disabled =
+    currentPage === 0 || isTurning;
+
+  nextButton.disabled =
+    currentPage >= pages.length - 1 || isTurning;
+}
+
+/* =====================================================
+   PHYSICAL PAGE TURN
+===================================================== */
+
+function turnPage(direction) {
+  if (isTurning) return;
+
+  const target = currentPage + direction;
+
+  if (target < 0 || target >= pages.length) return;
+
+  isTurning = true;
+
+  const oldContent = pages[currentPage];
+  const newContent = pages[target];
+
+  const flip = document.createElement("div");
+  flip.className = "flip-layer";
+
+  if (direction < 0) {
+    flip.classList.add("backwards");
+  }
+
+  const front = document.createElement("div");
+  front.className = "flip-front";
+
+  const heading = document.createElement("div");
+  heading.className = "flip-heading";
+  heading.textContent = "✧ A LITTLE NOTE ✧";
+
+  const copy = document.createElement("div");
+  copy.className = "flip-copy";
+  copy.textContent = oldContent;
+
+  const footer = document.createElement("div");
+  footer.className = "flip-footer";
+  footer.textContent = "♡ ✧ ♡";
+
+  const back = document.createElement("div");
+  back.className = "flip-back";
+
+  front.appendChild(heading);
+  front.appendChild(copy);
+  front.appendChild(footer);
+
+  flip.appendChild(front);
+  flip.appendChild(back);
+
+  /*
+    Change the page underneath first.
+    The old page is now on the turning layer.
+  */
+
+  letterText.textContent = newContent;
+  currentPage = target;
+
+  book.appendChild(flip);
+
+  requestAnimationFrame(() => {
+    flip.classList.add(
+      direction > 0 ? "turn-forward" : "turn-backward"
+    );
+  });
+
+  flip.addEventListener("animationend", () => {
+    flip.remove();
+    isTurning = false;
+    updateControls();
+  }, { once: true });
+
+  updateControls();
+}
+
+nextButton.addEventListener("click", () => {
+  turnPage(1);
+});
+
+prevButton.addEventListener("click", () => {
+  turnPage(-1);
+});
+
+/* =====================================================
+   ENVELOPE OPENING
+===================================================== */
+
+const envelope = document.getElementById("envelope");
+const openButton = document.getElementById("openButton");
+const envelopeScene = document.getElementById("envelopeScene");
+const letterView = document.getElementById("letterView");
+
+let opened = false;
+
+openButton.addEventListener("click", async () => {
+  if (opened) return;
+  opened = true;
+
+  openButton.disabled = true;
+  envelope.classList.add("open");
+
+  await new Promise(resolve => setTimeout(resolve, 1000));
+
+  envelopeScene.style.opacity = "0";
+  envelopeScene.style.transform = "translateY(-15px)";
+
+  await new Promise(resolve => setTimeout(resolve, 550));
+
+  envelopeScene.style.display = "none";
+  letterView.style.display = "flex";
+
+  await new Promise(resolve => requestAnimationFrame(resolve));
+
+  paginateLetter();
+
+  letterView.classList.add("visible");
+});
+
+/* =====================================================
+   RESPONSIVE REPAGINATION
+===================================================== */
+
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+  if (!opened) return;
+
+  clearTimeout(resizeTimer);
+
+  resizeTimer = setTimeout(() => {
+    if (isTurning) return;
+
+    const previousContent = pages[currentPage] || "";
+
+    paginateLetter();
+
+    /*
+      Keep the current page as close as possible
+      to the previous reading position.
+    */
+
+    const matchingPage = pages.findIndex(page =>
+      page.includes(previousContent.slice(0, 35))
+    );
+
+    if (matchingPage >= 0) {
+      currentPage = matchingPage;
+      letterText.textContent = pages[currentPage];
+      updateControls();
+    }
+  }, 250);
+});
+
+/* Wait for the handwritten font before measuring. */
+
+document.fonts.ready.then(() => {
+  if (opened && !isTurning) {
+    paginateLetter();
+  }
+});
+
+</script>
+
+</body>
+</html>
